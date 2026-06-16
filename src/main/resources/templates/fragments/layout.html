@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <div th:fragment="cardFerramenta" class="row">
+            <div th:each="f : ${listaferramentas}" class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 th:text="${f.nome}">Nome</h5>
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 th:style="'width: ' + ${f.percentualDesgaste} + '%'"
+                                 th:classappend="${f.percentualDesgaste > 80} ? 'bg-danger' :
+                                 (${f.percentualDesgaste > 50} ? 'bg-warning' : 'bg-success')">
+                            </div>
+                        </div>
+                        <small th:text="${#numbers.formatDecimal(f.percentualDesgaste, 1, 1)} + '% de desgaste'"></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
