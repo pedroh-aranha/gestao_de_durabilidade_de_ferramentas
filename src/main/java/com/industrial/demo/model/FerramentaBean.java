@@ -12,16 +12,16 @@ public class FerramentaBean {
 
     private int id;
     private String nome;
-    private int horasDeUso;
+    private Integer horasUso;
     private int vidaUtilMaxima;
 
     public FerramentaBean() {
     }
 
-    public FerramentaBean(int id, String nome, int horasDeUso, int vidaUtilMaxima) {
+    public FerramentaBean(int id, String nome, Integer horasUso, int vidaUtilMaxima) {
         this.id = id;
         this.nome = nome;
-        this.horasDeUso = horasDeUso;
+        this.horasUso = horasUso;
         this.vidaUtilMaxima = vidaUtilMaxima;
     }
 
@@ -41,15 +41,12 @@ public class FerramentaBean {
         this.nome = nome;
     }
 
-    public int getHorasDeUso() {
-        return horasDeUso;
+    public Integer getHorasUso() {
+        return horasUso;
     }
 
-    public void setHorasDeUso(int horasDeUso) {
-        if (horasDeUso < 0) {
-            throw new IllegalArgumentException("Horas de uso não podem ser negativas.");
-        }
-        this.horasDeUso = horasDeUso;
+    public void setHorasUso(Integer horasUso) {
+        this.horasUso = horasUso;
     }
 
     public int getVidaUtilMaxima() {
@@ -60,11 +57,13 @@ public class FerramentaBean {
         this.vidaUtilMaxima = vidaUtilMaxima;
     }
 
+    
+
     public double getPercentualDesgaste() {
         if (vidaUtilMaxima <= 0) {
             return 0.0;
         }
-        return ((double) horasDeUso / vidaUtilMaxima) * 100;
+        return ((double) horasUso / vidaUtilMaxima) * 100;
     }
 
 }

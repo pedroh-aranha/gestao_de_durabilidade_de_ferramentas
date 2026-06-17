@@ -25,7 +25,7 @@ public class FerramentaService {
         if (tool.getNome().isEmpty()) {
             message += "nome não preenchido!";
         }
-        if (tool.getHorasDeUso() < 0) {
+        if (tool.getHorasUso() < 0) {
             message += "horas de uso não preenchida!";
         }
         if (tool.getVidaUtilMaxima() <= 0) {
@@ -45,14 +45,13 @@ public class FerramentaService {
     public void editarFerramenta(FerramentaBean tool) {
         String message = "";
 
-        if (tool.getId() <= 0) {
-            message += "ID inválido ou não informado! ";
-        }
-
         if (tool.getNome() == null || tool.getNome().trim().isEmpty()) {
             message += "Nome não pode ficar em branco! ";
         }
-        if (tool.getHorasDeUso() < 0) {
+        if (tool.getHorasUso() == null) { 
+            tool.setHorasUso(0);
+        }
+        else if (tool.getHorasUso() < 0) {
             message += "Horas de uso não podem ser negativas! ";
         }
         if (tool.getVidaUtilMaxima() <= 0) {
@@ -65,6 +64,13 @@ public class FerramentaService {
 
         rservice.editar(tool);
     }
+    
+    public FerramentaBean buscarPorId(int id) {
+    if (id <= 0) {
+        throw new IllegalArgumentException("ID inválido para busca.");
+    }
+    return rservice.buscarPorId(id);
+}
     
     public void deletarFerramenta(int id) {
         rservice.deletebyid(id);
