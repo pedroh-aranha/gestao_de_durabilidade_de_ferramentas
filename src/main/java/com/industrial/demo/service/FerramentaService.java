@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.industrial.demo.service;
 
 import com.industrial.demo.model.FerramentaBean;
@@ -10,69 +6,65 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-/**
- *
- * @author Aluno
- */
 @Service
 public class FerramentaService {
-    
+
     @Autowired
     private FerramentasRepository rservice;
-    
-     public void novaFerramenta(FerramentaBean tool) {
-         String message = "";
-        if (tool.getNome().isEmpty()) {
-            message += "nome não preenchido!";
-        }
-        if (tool.getHorasUso() < 0) {
-            message += "horas de uso não preenchida!";
-        }
-        if (tool.getVidaUtilMaxima() <= 0) {
-            message += "vida util maxima não preenchida!";
-        }
-        if (!message.isEmpty()) {
-            throw new IllegalArgumentException("Erro de validação: " + message);
-        }
+
+    public void novaFerramenta(FerramentaBean tool) {
+        String msg = "";
+        if (tool.getNome() == null || tool.getNome().isEmpty())
+            msg += "Nome não preenchido! ";
         
+        if (tool.getHorasUso() != null && tool.getHorasUso() < 0)
+            msg += "Horas de uso inválidas! ";
+        
+        if (tool.getVidaUtilMaxima() == null || tool.getVidaUtilMaxima() <= 0)
+            msg += "Vida útil máxima inválida! ";
+        
+        if (tool.getGalpao() == null || tool.getGalpao().getId() == null)
+            msg += "Galpão não selecionado! ";
+        
+        if (tool.getResponsavel() == null || tool.getResponsavel().getId() == null)
+            msg += "Responsável não selecionado! ";
+        
+        if (!msg.isEmpty())
+            throw new IllegalArgumentException("Erro de validação: " + msg);
         rservice.novaferramenta(tool);
     }
-    
+
     public List<FerramentaBean> listaFerramentas() {
         return rservice.listaFerrametas();
     }
-    
+
     public void editarFerramenta(FerramentaBean tool) {
-        String message = "";
-
-        if (tool.getNome() == null || tool.getNome().trim().isEmpty()) {
-            message += "Nome não pode ficar em branco! ";
-        }
-        if (tool.getHorasUso() == null) { 
+        String msg = "";
+        if (tool.getNome() == null || tool.getNome().trim().isEmpty())
+            msg += "Nome não pode ficar em branco! ";
+        
+        if (tool.getHorasUso() == null)
+            
             tool.setHorasUso(0);
-        }
-        else if (tool.getHorasUso() < 0) {
-            message += "Horas de uso não podem ser negativas! ";
-        }
-        if (tool.getVidaUtilMaxima() <= 0) {
-            message += "Vida útil máxima deve ser maior que zero! ";
-        }
-
-        if (!message.isEmpty()) {
-            throw new IllegalArgumentException("Erro na edição: " + message);
-        }
-
+        
+        else if (tool.getHorasUso() < 0)
+            msg += "Horas de uso não podem ser negativas! ";
+        
+        if (tool.getVidaUtilMaxima() == null || tool.getVidaUtilMaxima() <= 0)
+            msg += "Vida útil máxima deve ser maior que zero! ";
+        
+        if (!msg.isEmpty())
+            throw new IllegalArgumentException("Erro na edição: " + msg);
         rservice.editar(tool);
     }
-    
-    public FerramentaBean buscarPorId(int id) {
-    if (id <= 0) {
-        throw new IllegalArgumentException("ID inválido para busca.");
+
+    public FerramentaBean buscarPorId(Long id) {
+        if (id == null || id <= 0)
+            throw new IllegalArgumentException("ID inválido.");
+        return rservice.buscarPorId(id);
     }
-    return rservice.buscarPorId(id);
-}
-    
-    public void deletarFerramenta(int id) {
+
+    public void deletarFerramenta(Long id) {
         rservice.deletebyid(id);
     }
 }

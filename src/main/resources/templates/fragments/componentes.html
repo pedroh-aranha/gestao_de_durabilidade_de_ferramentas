@@ -1,17 +1,29 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <body>
 <div th:fragment="cardFerramenta(f)" class="card mb-4 shadow-sm">
     <div class="card-body">
-        <h5 class="card-title" th:text="${f.nome}">Nome da Ferramenta</h5>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="card-title mb-0" th:text="${f.nome}">Nome da Ferramenta</h5>
+            <!-- Exercício 9: Badge de status (semáforo) -->
+            <span class="badge"
+                  th:classappend="${f.status == 'Em funcionamento'} ? 'bg-success' : 'bg-danger'"
+                  th:text="${f.status}">Status</span>
+        </div>
+
         <p class="card-text mb-1">
-            <small class="text-muted">Horas de Uso: <span th:text="${f.horasUso}"></span> / <span
-                    th:text="${f.vidaUtilMaxima}"></span></small>
+            <small class="text-muted">
+                Horas de Uso: <span th:text="${f.horasUso}"></span> /
+                <span th:text="${f.vidaUtilMaxima}"></span>
+            </small>
         </p>
+        <p class="card-text mb-1" th:if="${f.galpao != null}">
+            <small class="text-muted">Galpão: <span th:text="${f.galpao.nome}"></span></small>
+        </p>
+        <p class="card-text mb-2" th:if="${f.responsavel != null}">
+            <small class="text-muted">Responsável: <span th:text="${f.responsavel.login}"></span></small>
+        </p>
+
         <div class="progress mb-3">
             <div class="progress-bar"
                  th:style="'width: ' + ${f.percentualDesgaste} + '%'"
@@ -19,7 +31,26 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                 (${f.percentualDesgaste > 50} ? 'bg-warning' : 'bg-success')">
             </div>
         </div>
+
+        <!-- Exercício 9: Bloqueio visual se em manutenção -->
+        <div th:if="${f.status == 'Parada'}" class="alert alert-warning py-1 mb-2">
+            <small>⚠️ Maquinário em manutenção estrutural</small>
+        </div>
+
+        <!-- Formulário de abertura de OS (bloqueado se Parada) -->
+        <form th:action="@{/ordens/abrir}" method="POST" class="mb-2">
+            <input type="hidden" name="idFerramenta" th:value="${f.id}">
+            <div class="input-group input-group-sm">
+                <input type="text" name="descricao" class="form-control"
+                       placeholder="Descreva o problema..."
+                       th:disabled="${f.status == 'Parada'}">
+                <button type="submit" class="btn btn-warning btn-sm"
+                        th:disabled="${f.status == 'Parada'}">Abrir OS</button>
+            </div>
+        </form>
+
         <div class="d-flex justify-content-between mt-2">
+            <a th:href="@{/ferramentas/{id}/detalhes(id=${f.id})}" class="btn btn-sm btn-outline-info">Histórico</a>
             <a th:href="@{/editar(id=${f.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
             <a th:href="@{'/ferramentas/deletar/' + ${f.id}}" class="btn btn-sm btn-danger">Descartar</a>
         </div>

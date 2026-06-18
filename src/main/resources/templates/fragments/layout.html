@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="base(conteudo)">
-    <head>
-        <meta charset="UTF-8">
-        <title>Gestão de Ferramentas Industriais</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    </head>
-    <body>
-        <nav class="navbar navbar-dark bg-dark px-4 mb-4">
-            <span class="navbar-brand fw-bold">🔧 Gestão de Ferramentas Industriais</span>
-        </nav>
-        <div class="container">
-            <div th:replace="${conteudo}"></div>
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Ferramentas Industriais</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark px-4 mb-4">
+        <span class="navbar-brand fw-bold">🔧 Gestão de Ferramentas Industriais</span>
+        <div class="d-flex gap-3 align-items-center">
+            <a href="/ferramentas" class="text-white text-decoration-none">Ferramentas</a>
+            <a href="/galpoes" class="text-white text-decoration-none">Galpões</a>
+            <a href="/logout" class="btn btn-outline-light btn-sm">Sair</a>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    </body>
+    </nav>
+    <div class="container">
+        <div th:replace="${conteudo}"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
