@@ -1,35 +1,32 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.industrial.demo.model;
 
-/**
- *
- * @author Aluno
- */
 public class FerramentaBean {
-
-    private int id;
+    private Long id;
     private String nome;
     private Integer horasUso;
-    private int vidaUtilMaxima;
+    private Integer vidaUtilMaxima;
+    private String status = "Em funcionamento"; // "Em funcionamento" ou "Parada"
+    private GalpaoBean galpao;
+    private UsuarioBean responsavel;
 
-    public FerramentaBean() {
-    }
+    public FerramentaBean() {}
 
-    public FerramentaBean(int id, String nome, Integer horasUso, int vidaUtilMaxima) {
+    public FerramentaBean(Long id, String nome, Integer horasUso, Integer vidaUtilMaxima,
+                          String status, GalpaoBean galpao, UsuarioBean responsavel) {
         this.id = id;
         this.nome = nome;
         this.horasUso = horasUso;
         this.vidaUtilMaxima = vidaUtilMaxima;
+        this.status = status;
+        this.galpao = galpao;
+        this.responsavel = responsavel;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -49,21 +46,42 @@ public class FerramentaBean {
         this.horasUso = horasUso;
     }
 
-    public int getVidaUtilMaxima() {
+    public Integer getVidaUtilMaxima() {
         return vidaUtilMaxima;
     }
 
-    public void setVidaUtilMaxima(int vidaUtilMaxima) {
+    public void setVidaUtilMaxima(Integer vidaUtilMaxima) {
         this.vidaUtilMaxima = vidaUtilMaxima;
     }
 
-    
-
-    public double getPercentualDesgaste() {
-        if (vidaUtilMaxima <= 0) {
-            return 0.0;
-        }
-        return ((double) horasUso / vidaUtilMaxima) * 100;
+    public String getStatus() {
+        return status;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public GalpaoBean getGalpao() {
+        return galpao;
+    }
+
+    public void setGalpao(GalpaoBean galpao) {
+        this.galpao = galpao;
+    }
+
+    public UsuarioBean getResponsavel() {
+        return responsavel;
+    }
+
+    public void setResponsavel(UsuarioBean responsavel) {
+        this.responsavel = responsavel;
+    }
+
+   
+    public double getPercentualDesgaste() {
+        if (vidaUtilMaxima == null || vidaUtilMaxima <= 0) return 0.0;
+        if (horasUso == null) return 0.0;
+        return ((double) horasUso / vidaUtilMaxima) * 100;
+    }
 }
