@@ -98,6 +98,7 @@ public class FerramentasRepository {
                 u.setLogin(rs.getString("responsavel_login"));
                 f.setResponsavel(u);
 
+                return f;
             }
 
         } catch (SQLException e) {
