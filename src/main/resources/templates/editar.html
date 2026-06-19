@@ -12,6 +12,7 @@
         <div class="card-body">
             <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
             <form th:action="@{/editar}" th:object="${ferramenta}" method="post">
+                <input type="hidden" th:field="*{id}"/>
 
                 <div class="mb-3">
                     <label class="form-label">Nome:</label>

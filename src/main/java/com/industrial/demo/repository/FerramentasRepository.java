@@ -11,24 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class FerramentasRepository {
 
-    private FerramentaBean mapear(ResultSet rs) throws SQLException {
-        FerramentaBean f = new FerramentaBean();
-        f.setId(rs.getLong("id"));
-        f.setNome(rs.getString("nome"));
-        f.setHorasUso(rs.getInt("horas_uso"));
-        f.setVidaUtilMaxima(rs.getInt("vida_util_maxima"));
-        f.setStatus(rs.getString("status"));
-
-        GalpaoBean g = new GalpaoBean();
-        g.setId(rs.getLong("id_galpao"));
-        f.setGalpao(g);
-
-        UsuarioBean u = new UsuarioBean();
-        u.setId(rs.getLong("id_usuario_responsavel"));
-        f.setResponsavel(u);
-
-        return f;
-    }
 
     public int novaferramenta(FerramentaBean f) {
         try {
@@ -117,6 +99,7 @@ public class FerramentasRepository {
                 u.setLogin(rs.getString("responsavel_login"));
                 f.setResponsavel(u);
 
+                return f;
             }
 
         } catch (SQLException e) {
