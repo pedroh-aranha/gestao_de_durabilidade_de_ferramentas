@@ -11,7 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class FerramentasRepository {
 
-
     public int novaferramenta(FerramentaBean f) {
         try {
             Connection conn = Conexao.conectar();
